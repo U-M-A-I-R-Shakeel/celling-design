@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 
-Sitemap: https://u-m-a-i-r-shakeel.github.io/celling-design/sitemap.xml
+Sitemap: https://decorgypsumkw.com/sitemap.xml
