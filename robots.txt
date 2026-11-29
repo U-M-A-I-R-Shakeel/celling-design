@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /_src/
 
-Sitemap: https://decorgypsumkw.com/sitemap.xml
+Sitemap: https://www.decorgypsumkw.com/sitemap.xml
