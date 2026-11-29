@@ -11,7 +11,7 @@ module.exports = {
   phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
   phoneShort: "6999 4062",
   whatsapp: "96569994062",                 // international format, no + or spaces (965 + 8 digits)
-  email: "hello@ceilcraft.studio",         // PLACEHOLDER
+  email: "zahidnadheriya@gmail.com",
   address: L("مدينة الكويت، دولة الكويت", "Kuwait City, Kuwait"),       // PLACEHOLDER — put the real street address here
   hours: L("يومياً من 9 صباحاً إلى 10 مساءً", "Daily, 9am – 10pm"),
   instagram: "decor_kw2023",               // shown on the About page contact box
