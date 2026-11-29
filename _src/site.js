@@ -8,8 +8,8 @@ module.exports = {
   defaultLang: "ar",                       // "ar" pages live at the site root, the other language in /en/
   url: "https://u-m-a-i-r-shakeel.github.io/celling-design",   // live address, no trailing slash — CHANGE to the .kw domain when it's connected (used by Google: canonical, sitemap, social previews)
   googleVerification: "",                  // paste the Google Search Console "content" code here when verifying the site
-  name: L("سيل كرافت للجبس بورد", "CeilCraft Gypsum Board"),
-  short: L("سيل كرافت", "CeilCraft"),
+  name: L("زاهد ديكور جبس الكويت", "Zahid Decor Gypsum Kuwait"),   // shown in the header, page titles and Google results
+  short: L("زاهد ديكور", "Zahid Decor"),
   phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
   phoneShort: "6999 4062",
   whatsapp: "96569994062",                 // international format, no + or spaces (965 + 8 digits)

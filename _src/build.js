@@ -403,6 +403,9 @@ function seoHead(page, slug, lang, tr) {
     makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: tr(s.long), description: tr(s.text) } })),
   };
   if (slug === "index" || slug === "contact" || slug === "about") ld.push(business);
+  /* WebSite data on the home page: Google uses "name" as the site name shown in results */
+  if (slug === "index") ld.push({ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, name: tr(SITE.name),
+    alternateName: [SITE.name[lang === "ar" ? "en" : "ar"], tr(SITE.short)], url: absUrl(lang, "index"), inLanguage: lang, publisher: { "@id": `${SITE.url}/#business` } });
   const faqs = (page.sections || []).filter((s) => s.type === "faq").flatMap((s) => s.items);
   if (faqs.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: tr(f.q), acceptedAnswer: { "@type": "Answer", text: tr(f.a) } })) });
