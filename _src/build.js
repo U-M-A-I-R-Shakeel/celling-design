@@ -361,7 +361,7 @@ function build(lang) {
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(tr(page.title))}</title>
   <meta name="description" content="${esc(tr(page.desc))}" />
-  <link rel="alternate" hreflang="${OTHER[lang]}" href="${otherHref(slug)}" />
+${seoHead(page, slug, lang, tr)}
   <script>/* theme: ?theme= from the language switch wins, then the saved choice */
   (function(){var d=document.documentElement,t=null,s=location.search;try{t=new URLSearchParams(s).get("theme")}catch(e){}
   try{if(t==="light"||t==="dark")localStorage.setItem("cc-theme",t);else t=localStorage.getItem("cc-theme")}catch(e){}
@@ -383,4 +383,83 @@ ${footer()}
   console.log(`${lang}: ${count} pages → ${path.relative(ROOT, dir) || "(root)"}`);
 }
 
+/* ==========================================================
+   SEO: canonical + hreflang, social previews, structured data,
+   sitemap.xml and robots.txt
+   ========================================================== */
+const absUrl = (lang, slug) => `${SITE.url}${lang === SITE.defaultLang ? "" : `/${lang}`}/${slug === "index" ? "" : `${slug}.html`}`;
+const OG_IMAGE = `${SITE.url}/images/1648776.jpg`;
+
+function seoHead(page, slug, lang, tr) {
+  const url = absUrl(lang, slug);
+  const ld = [];
+  const business = {
+    "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": `${SITE.url}/#business`,
+    name: tr(SITE.name), url: absUrl(lang, "index"), image: OG_IMAGE, telephone: SITE.phone.replace(/\s/g, ""), email: SITE.email,
+    address: { "@type": "PostalAddress", addressLocality: lang === "ar" ? "الكويت" : "Kuwait City", addressCountry: "KW" },
+    areaServed: SITE.areas.map((a) => ({ "@type": "AdministrativeArea", name: tr(a.city) })),
+    openingHours: "Mo-Su 09:00-22:00",
+    sameAs: SITE.socials.map((s) => s.href).filter((h) => h.startsWith("http")),
+    makesOffer: services.map((s) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: tr(s.long), description: tr(s.text) } })),
+  };
+  if (slug === "index" || slug === "contact" || slug === "about") ld.push(business);
+  const faqs = (page.sections || []).filter((s) => s.type === "faq").flatMap((s) => s.items);
+  if (faqs.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
+    mainEntity: faqs.map((f) => ({ "@type": "Question", name: tr(f.q), acceptedAnswer: { "@type": "Answer", text: tr(f.a) } })) });
+  if (slug !== "index") {
+    const trail = [{ name: lang === "ar" ? "الرئيسية" : "Home", item: absUrl(lang, "index") }];
+    (page.crumb || []).forEach((c) => trail.push({ name: tr(c.label), item: absUrl(lang, c.slug) }));
+    if (page.layout === "article") trail.push({ name: lang === "ar" ? "مقالات الجبس بورد" : "Gypsum articles", item: absUrl(lang, "articles") });
+    trail.push({ name: tr(page.navLabel || (page.article ? page.article.title : page.title)), item: url });
+    ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })) });
+  }
+  if (page.layout === "article") ld.push({ "@context": "https://schema.org", "@type": "Article", headline: tr(page.article.title), description: tr(page.article.excerpt),
+    image: `${SITE.url}/images/${page.article.img}.jpg`, inLanguage: lang, mainEntityOfPage: url, author: { "@id": `${SITE.url}/#business` }, publisher: { "@id": `${SITE.url}/#business` } });
+
+  const image = page.article ? `${SITE.url}/images/${page.article.img}.jpg` : OG_IMAGE;
+  return [
+    `  <link rel="canonical" href="${url}" />`,
+    `  <link rel="alternate" hreflang="ar" href="${absUrl("ar", slug)}" />`,
+    `  <link rel="alternate" hreflang="en" href="${absUrl("en", slug)}" />`,
+    `  <link rel="alternate" hreflang="x-default" href="${absUrl(SITE.defaultLang, slug)}" />`,
+    `  <meta name="robots" content="index, follow, max-image-preview:large" />`,
+    SITE.googleVerification ? `  <meta name="google-site-verification" content="${esc(SITE.googleVerification)}" />` : "",
+    `  <meta property="og:type" content="${page.layout === "article" ? "article" : "website"}" />`,
+    `  <meta property="og:site_name" content="${esc(tr(SITE.name))}" />`,
+    `  <meta property="og:title" content="${esc(tr(page.title))}" />`,
+    `  <meta property="og:description" content="${esc(tr(page.desc))}" />`,
+    `  <meta property="og:url" content="${url}" />`,
+    `  <meta property="og:image" content="${image}" />`,
+    `  <meta property="og:locale" content="${lang === "ar" ? "ar_KW" : "en_US"}" />`,
+    `  <meta name="twitter:card" content="summary_large_image" />`,
+    `  <meta name="theme-color" content="#020617" />`,
+    `  <link rel="icon" href="${lang === SITE.defaultLang ? "" : "../"}assets/favicon.svg" type="image/svg+xml" />`,
+    ...ld.map((o) => `  <script type="application/ld+json">${JSON.stringify(o).replace(/</g, "\\u003c")}</script>`),
+  ].filter(Boolean).join("\n");
+}
+
 LANGS.forEach(build);
+
+/* sitemap.xml (both languages, with hreflang pairs) + robots.txt */
+const today = new Date().toISOString().slice(0, 10);
+const prio = (slug) => (slug === "index" ? "1.0" : services.some((s) => s.slug === slug) || ["services", "prices", "areas", "contact"].includes(slug) ? "0.9" : slug.startsWith("area-") ? "0.8" : "0.7");
+const urls = Object.keys(pages).flatMap((slug) => LANGS.map((lang) => `  <url>
+    <loc>${absUrl(lang, slug)}</loc>
+    <xhtml:link rel="alternate" hreflang="ar" href="${absUrl("ar", slug)}"/>
+    <xhtml:link rel="alternate" hreflang="en" href="${absUrl("en", slug)}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${absUrl(SITE.defaultLang, slug)}"/>
+    <lastmod>${today}</lastmod>
+    <priority>${lang === SITE.defaultLang ? prio(slug) : (parseFloat(prio(slug)) - 0.1).toFixed(1)}</priority>
+  </url>`));
+fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${urls.join("\n")}
+</urlset>
+`);
+fs.writeFileSync(path.join(ROOT, "robots.txt"), `User-agent: *
+Allow: /
+Disallow: /_src/
+
+Sitemap: ${SITE.url}/sitemap.xml
+`);
+console.log(`sitemap.xml: ${urls.length} URLs · robots.txt written`);

@@ -6,6 +6,8 @@ const L = (ar, en) => ({ ar, en });
 
 module.exports = {
   defaultLang: "ar",                       // "ar" pages live at the site root, the other language in /en/
+  url: "https://u-m-a-i-r-shakeel.github.io/celling-design",   // live address, no trailing slash — CHANGE to the .kw domain when it's connected (used by Google: canonical, sitemap, social previews)
+  googleVerification: "",                  // paste the Google Search Console "content" code here when verifying the site
   name: L("سيل كرافت للجبس بورد", "CeilCraft Gypsum Board"),
   short: L("سيل كرافت", "CeilCraft"),
   phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
