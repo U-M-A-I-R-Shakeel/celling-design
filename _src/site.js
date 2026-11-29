@@ -8,18 +8,17 @@ module.exports = {
   defaultLang: "ar",                       // "ar" pages live at the site root, the other language in /en/
   name: L("سيل كرافت للجبس بورد", "CeilCraft Gypsum Board"),
   short: L("سيل كرافت", "CeilCraft"),
-  phone: "+965 0000 0000",                 // PLACEHOLDER Kuwait number (8 digits) — shown on buttons, used for tel: links
-  phoneShort: "0000 0000",
-  whatsapp: "96500000000",                 // international format, no + or spaces (965 + 8 digits)
+  phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
+  phoneShort: "6999 4062",
+  whatsapp: "96569994062",                 // international format, no + or spaces (965 + 8 digits)
   email: "hello@ceilcraft.studio",         // PLACEHOLDER
   address: L("مدينة الكويت، دولة الكويت", "Kuwait City, Kuwait"),       // PLACEHOLDER — put the real street address here
   hours: L("يومياً من 9 صباحاً إلى 10 مساءً", "Daily, 9am – 10pm"),
-  instagram: "",                           // e.g. "ceilcraft.kw" — shown on About / Works when filled in
+  instagram: "decor_kw2023",               // shown on the About page contact box
   badges: [L("خبرة طويلة في الجبس بورد", "Years of gypsum experience"), L("عرض سعر مجاني خلال 24 ساعة", "Free quote within 24 hours")],
   socials: [
-    { label: "TikTok", href: "#" },
-    { label: "Instagram", href: "#" },
-    { label: "X", href: "#" },
+    { label: "TikTok", href: "https://www.tiktok.com/@gypsmboard" },
+    { label: "Instagram", href: "https://www.instagram.com/decor_kw2023/" },
   ],
 
   /* Kuwait governorates: card text (home / areas page) + a detailed list for each governorate page */
