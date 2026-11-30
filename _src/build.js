@@ -335,7 +335,7 @@ function build(lang) {
         <dt>${tr(UI.addressLabel)}:</dt><dd>${esc(tr(SITE.address))}</dd>
       </dl>
       <ul class="socials">${SITE.socials.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}<li><a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a></li></ul>
-      <p class="copy">© ${esc(tr(SITE.name))} — ${tr(UI.rights)}</p>
+      <p class="copy">© ${esc(tr(SITE.name))} (${SITE.brand}) — ${tr(UI.rights)}</p>
     </div>
   </footer>
   <a class="fab" href="${tel}" aria-label="${tr(UI.callNow)}"><span class="fab__tip">${tr(UI.callNow)}</span><span class="fab__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span></a>
@@ -395,7 +395,8 @@ function seoHead(page, slug, lang, tr) {
   const ld = [];
   const business = {
     "@context": "https://schema.org", "@type": "HomeAndConstructionBusiness", "@id": `${SITE.url}/#business`,
-    name: tr(SITE.name), url: absUrl(lang, "index"), image: OG_IMAGE, telephone: SITE.phone.replace(/\s/g, ""), email: SITE.email,
+    name: tr(SITE.name), alternateName: [SITE.name[lang === "ar" ? "en" : "ar"], ...SITE.aliases], url: absUrl(lang, "index"), image: OG_IMAGE, logo: `${SITE.url}/assets/favicon.svg`,
+    telephone: SITE.phone.replace(/\s/g, ""), email: SITE.email, priceRange: "$$",
     address: { "@type": "PostalAddress", addressLocality: lang === "ar" ? "الكويت" : "Kuwait City", addressCountry: "KW" },
     areaServed: SITE.areas.map((a) => ({ "@type": "AdministrativeArea", name: tr(a.city) })),
     openingHours: "Mo-Su 09:00-22:00",
@@ -405,7 +406,7 @@ function seoHead(page, slug, lang, tr) {
   if (slug === "index" || slug === "contact" || slug === "about") ld.push(business);
   /* WebSite data on the home page: Google uses "name" as the site name shown in results */
   if (slug === "index") ld.push({ "@context": "https://schema.org", "@type": "WebSite", "@id": `${SITE.url}/#website`, name: tr(SITE.name),
-    alternateName: [SITE.name[lang === "ar" ? "en" : "ar"], tr(SITE.short)], url: absUrl(lang, "index"), inLanguage: lang, publisher: { "@id": `${SITE.url}/#business` } });
+    alternateName: [SITE.name[lang === "ar" ? "en" : "ar"], ...SITE.aliases], url: absUrl(lang, "index"), inLanguage: lang, publisher: { "@id": `${SITE.url}/#business` } });
   const faqs = (page.sections || []).filter((s) => s.type === "faq").flatMap((s) => s.items);
   if (faqs.length) ld.push({ "@context": "https://schema.org", "@type": "FAQPage",
     mainEntity: faqs.map((f) => ({ "@type": "Question", name: tr(f.q), acceptedAnswer: { "@type": "Answer", text: tr(f.a) } })) });

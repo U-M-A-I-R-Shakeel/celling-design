@@ -249,8 +249,8 @@ const articles = [
 /* ======================= PAGES ======================= */
 const pages = {
   index: {
-    title: L(`${SITE.name.ar} – اسقف، قواطع وديكورات جبس بورد الكويت`, `${SITE.name.en} – Gypsum ceilings, partitions & decor in Kuwait`),
-    desc: L("اسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جبس بورد للصالات والغرف والمكاتب في جميع محافظات الكويت.", "Modern gypsum ceilings, neat partitions and gypsum decor for lounges, bedrooms and offices across Kuwait."),
+    title: L(`${SITE.name.ar} | ${SITE.brand} – اسقف وقواطع وديكورات جبس بورد`, `${SITE.name.en} | ${SITE.brand} – Gypsum Ceilings, Partitions & Decor`),
+    desc: L(`${SITE.name.ar} (${SITE.brand}): ديكور جبس واسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جدران وتلفزيون للصالات والغرف والمكاتب في جميع محافظات الكويت. عرض سعر مجاني.`, `${SITE.name.en} (${SITE.brand}): gypsum decor, modern gypsum board ceilings, neat partitions and TV-wall decor for homes and offices across Kuwait. Free quote.`),
     sections: [
       { type: "hero", h1: L(`${SITE.name.ar} – خبراء اسقف وقواطع وديكورات الجبس بورد في الكويت`, `${SITE.name.en} – gypsum ceiling, partition & decor experts in Kuwait`),
         lead: [L("اسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جبس بورد للصالات والغرف والمكاتب في جميع محافظات الكويت.", "Modern gypsum ceilings, neat partitions and gypsum decor for lounges, bedrooms and offices in every governorate of Kuwait.")] },

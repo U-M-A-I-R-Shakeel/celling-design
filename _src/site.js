@@ -10,6 +10,8 @@ module.exports = {
   googleVerification: "",                  // paste the Google Search Console "content" code here when verifying the site
   name: L("زاهد ديكور جبس الكويت", "Zahid Decor Gypsum Kuwait"),   // shown in the header, page titles and Google results
   short: L("زاهد ديكور", "Zahid Decor"),
+  brand: "Decor Gypsum KW",                // short brand used next to the name (matches the domain decorgypsumkw.com)
+  aliases: ["Decor Gypsum KW", "Decor Gypsum Kuwait", "Decor Gypsum", "decorgypsumkw", "ديكور جبس الكويت", "ديكور جبس", "زاهد ديكور"],   // other names people may search for
   phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
   phoneShort: "6999 4062",
   whatsapp: "96569994062",                 // international format, no + or spaces (965 + 8 digits)
