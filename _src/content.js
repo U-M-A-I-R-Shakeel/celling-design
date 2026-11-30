@@ -113,7 +113,7 @@ const servicePage = (slug, o) => ({
 
 /* ---------- Governorate page template ---------- */
 const govPage = (a) => ({
-  title: L(`جبس بورد ${a.city.ar} | ${SITE.name.ar}`, `Gypsum board in ${a.city.en} | ${SITE.name.en}`),
+  title: L(`جبس بورد ${a.city.ar} – اسقف وقواطع وديكورات | ${SITE.short.ar}`, `Gypsum Board ${a.short.en}, Kuwait – Ceilings & Partitions | ${SITE.short.en}`),
   desc: L(`اسقف وقواطع وديكورات جبس بورد في ${a.city.ar}: ${a.list.ar}`, `Gypsum ceilings, partitions and decor in ${a.city.en}: ${a.list.en}`),
   crumb: [{ slug: "areas", label: L("مناطق الخدمة", "Service Areas") }], navLabel: a.city, parent: "areas",
   sections: [
@@ -249,8 +249,8 @@ const articles = [
 /* ======================= PAGES ======================= */
 const pages = {
   index: {
-    title: L(`${SITE.name.ar} | ${SITE.brand} – اسقف وقواطع وديكورات جبس بورد`, `${SITE.name.en} | ${SITE.brand} – Gypsum Ceilings, Partitions & Decor`),
-    desc: L(`${SITE.name.ar} (${SITE.brand}): ديكور جبس واسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جدران وتلفزيون للصالات والغرف والمكاتب في جميع محافظات الكويت. عرض سعر مجاني.`, `${SITE.name.en} (${SITE.brand}): gypsum decor, modern gypsum board ceilings, neat partitions and TV-wall decor for homes and offices across Kuwait. Free quote.`),
+    title: L(`${SITE.name.ar} | ${SITE.brand} – اسقف وقواطع جبس بورد`, `${SITE.name.en} | ${SITE.brand} – Ceilings & Partitions`),
+    desc: L(`${SITE.name.ar} (${SITE.brand}): ديكور جبس، اسقف جبس بورد، قواطع وديكورات جدران وتلفزيون في جميع محافظات الكويت. عرض سعر مجاني.`, `${SITE.name.en} (${SITE.brand}): gypsum decor, gypsum board ceilings, partitions and TV-wall decor across Kuwait. Free quote.`),
     sections: [
       { type: "hero", h1: L(`${SITE.name.ar} – خبراء اسقف وقواطع وديكورات الجبس بورد في الكويت`, `${SITE.name.en} – gypsum ceiling, partition & decor experts in Kuwait`),
         lead: [L("اسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جبس بورد للصالات والغرف والمكاتب في جميع محافظات الكويت.", "Modern gypsum ceilings, neat partitions and gypsum decor for lounges, bedrooms and offices in every governorate of Kuwait.")] },
@@ -585,7 +585,7 @@ const pages = {
 
   areas: {
     title: L("مناطق خدمة الجبس بورد في الكويت", "Gypsum service areas in Kuwait"),
-    desc: L("المحافظات والمناطق التي نخدمها في الكويت لأعمال الجبس بورد.", "The Kuwait governorates and areas we cover for gypsum work."),
+    desc: L("اسقف وقواطع وديكورات جبس بورد في جميع محافظات الكويت: العاصمة، حولي، الفروانية، الجهراء، الأحمدي ومبارك الكبير، مع معاينة مجانية.", "Gypsum ceilings, partitions and decor in every Kuwait governorate: Capital, Hawalli, Farwaniya, Jahra, Ahmadi and Mubarak Al-Kabeer, with a free visit."),
     sections: [
       { type: "hero", h1: L(`مناطق خدمة ${SITE.short.ar} في الكويت`, `${SITE.short.en} service areas in Kuwait`),
         lead: [L("ننفّذ أعمال الاسقف والقواطع والديكورات في جميع محافظات الكويت، للشقق والفلل والمكاتب والعيادات والمحلات.", "We do ceilings, partitions and decor in every governorate of Kuwait, for flats, villas, offices, clinics and shops."),
@@ -670,7 +670,7 @@ const pages = {
 
   contact: {
     title: L(`اتصل بنا | ${SITE.name.ar}`, `Contact | ${SITE.name.en}`),
-    desc: L("اتصل أو أرسل صور المكان على الواتساب للحصول على عرض سعر مجاني.", "Call or send photos on WhatsApp for a free quote."),
+    desc: L(`اتصل بـ${SITE.name.ar} أو أرسل صور المكان على الواتساب ${SITE.phoneShort} للحصول على عرض سعر مجاني لأعمال الجبس بورد في الكويت.`, `Contact ${SITE.name.en}: call or send photos on WhatsApp (${SITE.phoneShort}) for a free quote on gypsum board work in Kuwait.`),
     sections: [
       { type: "hero", h1: L(`اتصل بنا – ${SITE.name.ar}`, `Contact us – ${SITE.name.en}`),
         lead: [L("إذا كنت تفكر في سقف جبس بورد أو قواطع أو ديكور جدار تلفزيون، أسهل طريقة هي الاتصال مباشرة أو إرسال صور المكان على الواتساب.", "Planning a gypsum ceiling, partitions or a TV wall? The easiest way is to call us or send photos of the space on WhatsApp."),
@@ -701,9 +701,23 @@ const pages = {
   },
 };
 
+/* Not-found page (Vercel shows /404.html for unknown addresses; not in the sitemap) */
+pages["404"] = {
+  noindex: true,
+  title: L(`الصفحة غير موجودة | ${SITE.short.ar}`, `Page not found | ${SITE.short.en}`),
+  desc: L("الصفحة التي تبحث عنها غير موجودة.", "The page you are looking for doesn't exist."),
+  sections: [
+    { type: "hero", h1: L("عذراً، هذه الصفحة غير موجودة", "Sorry, this page doesn't exist"),
+      lead: [L("ربما تغيّر الرابط. يمكنك الرجوع للصفحة الرئيسية أو التواصل معنا مباشرة.", "The link may have changed. Go back to the home page or contact us directly.")] },
+    { type: "linksStrip", label: L("صفحات مهمة:", "Useful pages:"), links: [
+      { href: "index", label: L("الرئيسية", "Home") }, { href: "services", label: L("خدماتنا", "Services") }, { href: "prices", label: L("الأسعار", "Prices") },
+      { href: "works", label: L("الأعمال", "Our work") }, { href: "contact", label: L("اتصل بنا", "Contact") } ] },
+  ],
+};
+
 /* Governorate pages */
 SITE.areas.forEach((a) => { pages[a.slug] = govPage(a); });
 /* Article pages */
-articles.forEach((a) => { pages[a.slug] = { layout: "article", article: a, title: L(`${a.title.ar} | ${SITE.name.ar}`, `${a.title.en} | ${SITE.name.en}`), desc: a.excerpt }; });
+articles.forEach((a) => { pages[a.slug] = { layout: "article", article: a, title: L(`${a.title.ar} | ${SITE.short.ar}`, `${a.title.en} | ${SITE.short.en}`), desc: a.excerpt }; });
 
 module.exports = { nav, services, pages, articles };

@@ -193,6 +193,9 @@ main.wrap { padding-top: 24px; padding-bottom: 24px; }
 .footer-info dt { color: var(--muted-2); font-size: 13px; margin-top: 12px; }
 .footer-info dd { margin: 4px 0 0; font-size: 14px; }
 .footer-info a { color: var(--accent-text); font-weight: 700; text-decoration: none; }
+.footer-links { margin-top: 36px; display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; font-size: 13px; }
+.footer-links a { color: var(--ink-soft); text-decoration: none; }
+.footer-links a:hover { color: var(--accent-text); }
 .socials { list-style: none; padding: 0; margin: 44px 0 0; display: grid; gap: 4px; font-size: 15px; }
 .socials a { text-decoration: none; }
 .socials a:hover { color: var(--accent-text); }

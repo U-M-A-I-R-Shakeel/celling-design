@@ -7,6 +7,7 @@ const fs = require("fs");
 const path = require("path");
 const SITE = require("./site");
 const { nav, services, pages, articles } = require("./content");
+const SIZES = require("./image-sizes.json");
 
 const ROOT = path.join(__dirname, "..");
 const LANGS = ["ar", "en"];
@@ -60,8 +61,9 @@ function build(lang) {
   const arrow = lang === "ar" ? "←" : "→";
   const phoneLink = `<a href="${tel}" dir="ltr">${SITE.phoneShort}</a>`;
   const txt = (s) => esc(tr(s)).replace("{phone}", phoneLink);   // text with an optional {phone} link
-  const thumb = (img) => `${base}images/thumbs/${img}.jpg?v=2`;
-  const full = (img) => `${base}images/${img}.jpg?v=2`;
+  const thumb = (img) => `${base}images/sm/${img}.jpg`;        // 720px, for cards
+  const full = (img) => `${base}images/md/${img}.jpg`;         // 1280px, for lightbox / articles
+  const dims = (img, w) => { const [sw, sh] = SIZES[img] || [720, 480]; return `width="${w}" height="${Math.round((sh * w) / sw)}"`; };
 
   /* Buttons: [{kind: call|wa|email, style: yellow|outline, label?}] */
   const btn = (b) => {
@@ -138,7 +140,7 @@ function build(lang) {
         ${s.items.map((p) => `
         <figure class="shot">
           <a href="${full(p.img)}" class="shot__img" data-lightbox data-caption="${esc(tr(p.title))}">
-            <img src="${thumb(p.img)}" alt="${esc(tr(p.title))}" loading="lazy" />
+            <img src="${thumb(p.img)}" alt="${esc(tr(p.title))}" ${dims(p.img, 720)} loading="lazy" decoding="async" />
           </a>
           <figcaption><h3>${esc(tr(p.title))}</h3><p>${esc(tr(p.text))}</p>
           ${p.href ? `<a class="more" href="${href(p.href)}">${esc(tr(p.more))} ${arrow}</a>` : ""}</figcaption>
@@ -263,7 +265,7 @@ function build(lang) {
     <article class="article">
       <p class="article__cat"><a href="${href("articles")}">${tr(UI.articlesCat)}</a></p>
       <h1>${esc(tr(a.title))}</h1>
-      <img class="article__img" src="${full(a.img)}" alt="${esc(tr(a.title))}" />
+      <img class="article__img" src="${full(a.img)}" alt="${esc(tr(a.title))}" ${dims(a.img, 1280)} fetchpriority="high" />
       <p>${esc(tr(a.intro))}</p>
       <div class="article__cta">
         <p class="article__cta-title">${tr(UI.articleCtaTitle)}</p>
@@ -334,6 +336,7 @@ function build(lang) {
         <dt>${tr(UI.emailLabel)}:</dt><dd><a href="mailto:${SITE.email}">${SITE.email}</a></dd>
         <dt>${tr(UI.addressLabel)}:</dt><dd>${esc(tr(SITE.address))}</dd>
       </dl>
+      <p class="footer-links"><a href="${href("articles")}">${tr(UI.articlesCat)}</a>${SITE.areas.map((a) => `<a href="${href(a.slug)}">${lang === "ar" ? "جبس بورد " : "Gypsum "}${esc(tr(a.short))}</a>`).join("")}</p>
       <ul class="socials">${SITE.socials.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}<li><a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a></li></ul>
       <p class="copy">© ${esc(tr(SITE.name))} (${SITE.brand}) — ${tr(UI.rights)}</p>
     </div>
@@ -377,7 +380,11 @@ ${footer()}
 </body>
 </html>
 `;
-    fs.writeFileSync(path.join(dir, `${slug}.html`), html);
+    /* the not-found page can be shown at any address, so it needs root-based links */
+    const out = slug !== "404" ? html : html
+      .replace(/(href|src)="\.\.\//g, '$1="/')
+      .replace(/(href|src)="(?!https?:|tel:|mailto:|#|\/)/g, `$1="${lang === SITE.defaultLang ? "/" : `/${lang}/`}`);
+    fs.writeFileSync(path.join(dir, `${slug}.html`), out);
     count++;
   }
   console.log(`${lang}: ${count} pages → ${path.relative(ROOT, dir) || "(root)"}`);
@@ -388,7 +395,7 @@ ${footer()}
    sitemap.xml and robots.txt
    ========================================================== */
 const absUrl = (lang, slug) => `${SITE.url}${lang === SITE.defaultLang ? "" : `/${lang}`}/${slug === "index" ? "" : `${slug}.html`}`;
-const OG_IMAGE = `${SITE.url}/images/1648776.jpg`;
+const OG_IMAGE = `${SITE.url}/images/md/1648776.jpg`;
 
 function seoHead(page, slug, lang, tr) {
   const url = absUrl(lang, slug);
@@ -417,16 +424,25 @@ function seoHead(page, slug, lang, tr) {
     trail.push({ name: tr(page.navLabel || (page.article ? page.article.title : page.title)), item: url });
     ld.push({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: trail.map((t, i) => ({ "@type": "ListItem", position: i + 1, ...t })) });
   }
+  /* Service data: each service page, and each governorate page (service in that area) */
+  const svcHere = services.find((s) => s.slug === slug);
+  const areaHere = SITE.areas.find((a) => a.slug === slug);
+  if (svcHere || areaHere) ld.push({ "@context": "https://schema.org", "@type": "Service",
+    name: svcHere ? tr(svcHere.long) : tr(page.title).split(" | ")[0], description: tr(page.desc), url,
+    serviceType: svcHere ? tr(svcHere.title) : (lang === "ar" ? "اسقف وقواطع وديكورات جبس بورد" : "Gypsum board ceilings, partitions and decor"),
+    provider: { "@type": "HomeAndConstructionBusiness", "@id": `${SITE.url}/#business`, name: tr(SITE.name), telephone: SITE.phone.replace(/\s/g, ""), url: absUrl(lang, "index") },
+    areaServed: areaHere ? { "@type": "AdministrativeArea", name: tr(areaHere.city), containedInPlace: { "@type": "Country", name: "Kuwait" } }
+      : SITE.areas.map((a) => ({ "@type": "AdministrativeArea", name: tr(a.city) })) });
   if (page.layout === "article") ld.push({ "@context": "https://schema.org", "@type": "Article", headline: tr(page.article.title), description: tr(page.article.excerpt),
-    image: `${SITE.url}/images/${page.article.img}.jpg`, inLanguage: lang, mainEntityOfPage: url, author: { "@id": `${SITE.url}/#business` }, publisher: { "@id": `${SITE.url}/#business` } });
+    image: `${SITE.url}/images/md/${page.article.img}.jpg`, inLanguage: lang, mainEntityOfPage: url, author: { "@id": `${SITE.url}/#business` }, publisher: { "@id": `${SITE.url}/#business` } });
 
-  const image = page.article ? `${SITE.url}/images/${page.article.img}.jpg` : OG_IMAGE;
+  const image = page.article ? `${SITE.url}/images/md/${page.article.img}.jpg` : OG_IMAGE;
   return [
     `  <link rel="canonical" href="${url}" />`,
     `  <link rel="alternate" hreflang="ar" href="${absUrl("ar", slug)}" />`,
     `  <link rel="alternate" hreflang="en" href="${absUrl("en", slug)}" />`,
     `  <link rel="alternate" hreflang="x-default" href="${absUrl(SITE.defaultLang, slug)}" />`,
-    `  <meta name="robots" content="index, follow, max-image-preview:large" />`,
+    `  <meta name="robots" content="${page.noindex ? "noindex, follow" : "index, follow, max-image-preview:large"}" />`,
     SITE.googleVerification ? `  <meta name="google-site-verification" content="${esc(SITE.googleVerification)}" />` : "",
     `  <meta property="og:type" content="${page.layout === "article" ? "article" : "website"}" />`,
     `  <meta property="og:site_name" content="${esc(tr(SITE.name))}" />`,
@@ -447,16 +463,24 @@ LANGS.forEach(build);
 /* sitemap.xml (both languages, with hreflang pairs) + robots.txt */
 const today = new Date().toISOString().slice(0, 10);
 const prio = (slug) => (slug === "index" ? "1.0" : services.some((s) => s.slug === slug) || ["services", "prices", "areas", "contact"].includes(slug) ? "0.9" : slug.startsWith("area-") ? "0.8" : "0.7");
-const urls = Object.keys(pages).flatMap((slug) => LANGS.map((lang) => `  <url>
+/* photos shown on a page (for Google Images) */
+const pageImages = (page) => {
+  const imgs = [];
+  if (page.article) imgs.push(page.article.img);
+  (page.sections || []).filter((s) => s.type === "gallery").forEach((s) => s.items.forEach((i) => imgs.push(i.img)));
+  return [...new Set(imgs)];
+};
+const urls = Object.keys(pages).filter((slug) => !pages[slug].noindex).flatMap((slug) => LANGS.map((lang) => `  <url>
     <loc>${absUrl(lang, slug)}</loc>
     <xhtml:link rel="alternate" hreflang="ar" href="${absUrl("ar", slug)}"/>
     <xhtml:link rel="alternate" hreflang="en" href="${absUrl("en", slug)}"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="${absUrl(SITE.defaultLang, slug)}"/>
     <lastmod>${today}</lastmod>
-    <priority>${lang === SITE.defaultLang ? prio(slug) : (parseFloat(prio(slug)) - 0.1).toFixed(1)}</priority>
+    <priority>${lang === SITE.defaultLang ? prio(slug) : (parseFloat(prio(slug)) - 0.1).toFixed(1)}</priority>${pageImages(pages[slug]).map((img) => `
+    <image:image><image:loc>${SITE.url}/images/md/${img}.jpg</image:loc></image:image>`).join("")}
   </url>`));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.join("\n")}
 </urlset>
 `);
