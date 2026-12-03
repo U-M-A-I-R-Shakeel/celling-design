@@ -10,8 +10,7 @@ module.exports = {
   googleVerification: "",                  // paste the Google Search Console "content" code here when verifying the site
   name: L("زاهد ديكور جبس الكويت", "Zahid Decor Gypsum Kuwait"),   // shown in the header, page titles and Google results
   short: L("زاهد ديكور", "Zahid Decor"),
-  brand: "Decor Gypsum KW",                // short brand used next to the name (matches the domain decorgypsumkw.com)
-  aliases: ["Decor Gypsum KW", "Decor Gypsum Kuwait", "Decor Gypsum", "decorgypsumkw", "ديكور جبس الكويت", "ديكور جبس", "زاهد ديكور"],   // other names people may search for
+  aliases: ["Zahid Decor", "زاهد ديكور"],   // shorter forms of the same name (Google data)
   phone: "+965 6999 4062",                 // shown on call buttons, used for tel: links (same number as WhatsApp)
   phoneShort: "6999 4062",
   whatsapp: "96569994062",                 // international format, no + or spaces (965 + 8 digits)
@@ -59,13 +58,7 @@ module.exports = {
         L("المسايل، صبحان ومناطق قريبة.", "Masayel, Sabhan and nearby.")] },
   ],
 
-  /* SAMPLE reviews — replace with real client reviews before the public launch */
-  reviews: [
-    { text: L("شغل سقف الجبس في الصالة كان مرتب جداً، السقف مستقيم والإضاءة المخفية طلعت مثل ما طلبنا. التزموا بالموعد والتعامل محترم.", "The gypsum ceiling in our lounge came out very neat, perfectly level, and the cove lighting is exactly what we asked for. On time and very polite."),
-      who: L("عميل في الجابرية – سقف جبس للصالة", "Client in Jabriya – lounge gypsum ceiling") },
-    { text: L("عملوا قواطع جبس لتقسيم المكتب إلى غرف صغيرة. الشغل كان سريع ونظيف والقواطع ثابتة، ورجعنا نتعامل معهم في مشروع ثاني.", "They built gypsum partitions to split our office into small rooms. Fast, clean and solid work. We hired them again for a second project."),
-      who: L("عميل في الشويخ – قواطع لمكتب", "Client in Shuwaikh – office partitions") },
-    { text: L("جدار التلفزيون طلع أجمل من الصورة اللي أرسلناها، وعدّلوا بعض التفاصيل في الموقع حتى يناسب مساحة الغرفة.", "The TV wall turned out even better than the photo we sent, and they adjusted details on site to fit our room."),
-      who: L("عميل في المنقف – ديكور جدار تلفزيون", "Client in Mangaf – TV wall decor") },
-  ],
+  /* REAL client reviews only. The reviews section stays hidden while this list is empty.
+     Format: { text: L("عربي", "English"), who: L("عميل في السالمية", "Client in Salmiya") }, */
+  reviews: [],
 };

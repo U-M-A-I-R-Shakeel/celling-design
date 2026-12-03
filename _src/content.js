@@ -70,7 +70,7 @@ const whyItems = [
 
 const homeGallery = (intro, area) => ({
   type: "gallery", h2: area ? L(`نماذج أعمال الجبس بورد ${area.ar}`, `Gypsum work examples – ${area.en}`) : L("معرض أعمال الجبس بورد", "Our gypsum work gallery"),
-  intro: intro || L("بعض نماذج الاسقف والقواطع والديكورات التي نفّذناها لعملائنا في مناطق مختلفة من الكويت.", "Some of the ceilings, partitions and decor we've completed for clients across Kuwait."),
+  intro: intro || L("أفكار ونماذج تصاميم للاسقف والقواطع والديكورات.", "Design ideas for ceilings, partitions and decor."),
   items: [
     { img: PH.lounge, title: svc("gypsum-ceilings").title, text: L("مثال لسقف جبس بورد للصالة بتصميم مرتب وإضاءة مخفية وسبوت لايت.", "A lounge gypsum ceiling with a neat design, hidden cove light and spotlights."), href: "gypsum-ceilings", more: svc("gypsum-ceilings").more },
     { img: PH.part1, title: svc("partitions").title, text: L("مثال لقواطع جبس بورد لتقسيم صالة أو مكتب بطريقة عملية وخفيفة.", "Gypsum partitions dividing a lounge or office in a light, practical way."), href: "partitions", more: svc("partitions").more },
@@ -127,7 +127,7 @@ const govPage = (a) => ({
     { type: "serviceLinks", h2: L(`خدمات الجبس بورد المتوفرة في ${a.city.ar}`, `Gypsum services available in ${a.city.en}`),
       intro: L(`في ${a.city.ar} نقدّم نفس خدماتنا الرئيسية في باقي الكويت، بنفس الجودة والتشطيب النظيف.`, `In ${a.city.en} we offer the same main services as across Kuwait, with the same quality and clean finish.`),
       note: L("لمشاهدة جميع المحافظات بالتفصيل، زر صفحة مناطق الخدمة.", "To see every governorate in detail, visit the Service Areas page."), noteHref: "areas", style: "cream" },
-    homeGallery(L(`بعض نماذج الاسقف والقواطع والديكورات التي ننفّذها لعملائنا في ${a.short.ar} وباقي مناطق الكويت.`, `Some ceilings, partitions and decor we've completed in ${a.short.en} and around Kuwait.`), a.short),
+    homeGallery(L(`أفكار ونماذج تصاميم للاسقف والقواطع والديكورات في ${a.short.ar}.`, `Design ideas for ceilings, partitions and decor in ${a.short.en}.`), a.short),
     faqBlock(L(`أسئلة شائعة عن الجبس بورد في ${a.short.ar}`, `Gypsum board FAQ – ${a.short.en}`), [
       { q: L(`كم سعر متر الجبس بورد في ${a.short.ar}؟`, `How much is gypsum board per metre in ${a.short.en}?`), a: A.price },
       { q: L(`هل توفرون معاينة مجانية في ${a.short.ar}؟`, `Do you offer a free visit in ${a.short.en}?`), a: A.visit },
@@ -249,11 +249,11 @@ const articles = [
 /* ======================= PAGES ======================= */
 const pages = {
   index: {
-    title: L(`${SITE.name.ar} | ${SITE.brand} – اسقف وقواطع جبس بورد`, `${SITE.name.en} | ${SITE.brand} – Ceilings & Partitions`),
-    desc: L(`${SITE.name.ar} (${SITE.brand}): ديكور جبس، اسقف جبس بورد، قواطع وديكورات جدران وتلفزيون في جميع محافظات الكويت. عرض سعر مجاني.`, `${SITE.name.en} (${SITE.brand}): gypsum decor, gypsum board ceilings, partitions and TV-wall decor across Kuwait. Free quote.`),
+    title: L(`${SITE.name.ar} | ${SITE.name.en}`, `${SITE.name.en} | ${SITE.name.ar}`),
+    desc: L(`${SITE.name.ar} (${SITE.name.en}): اسقف جبس بورد، قواطع وديكورات جدران وتلفزيون في جميع محافظات الكويت. عرض سعر مجاني.`, `${SITE.name.en} (${SITE.name.ar}): gypsum board ceilings, partitions and TV-wall decor across Kuwait. Free quote.`),
     sections: [
       { type: "hero", h1: L(`${SITE.name.ar} – خبراء اسقف وقواطع وديكورات الجبس بورد في الكويت`, `${SITE.name.en} – gypsum ceiling, partition & decor experts in Kuwait`),
-        lead: [L("اسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جبس بورد للصالات والغرف والمكاتب في جميع محافظات الكويت.", "Modern gypsum ceilings, neat partitions and gypsum decor for lounges, bedrooms and offices in every governorate of Kuwait.")] },
+        lead: [L(`${SITE.name.ar} (${SITE.name.en}): اسقف جبس بورد حديثة، قواطع مرتّبة، وديكورات جبس بورد للصالات والغرف والمكاتب في جميع محافظات الكويت.`, `${SITE.name.en} (${SITE.name.ar}): modern gypsum ceilings, neat partitions and gypsum decor for lounges, bedrooms and offices in every governorate of Kuwait.`)] },
       { type: "cards", style: "cream", h2: L("خدمات الجبس بورد لدينا", "Our gypsum board services"),
         intro: L("اختر الخدمة المناسبة لك واضغط عليها لمعرفة التفاصيل أو للتواصل معنا.", "Choose the service you need and tap it for details or to contact us."),
         items: services.slice(0, 4).map((s) => ({ icon: s.homeIcon || s.icon, title: s.title, text: s.home, href: s.slug })),
@@ -338,7 +338,7 @@ const pages = {
       { icon: "⏰", title: L("التزام بالمواعيد والسعر", "On time and on price"), text: L("نوضّح السعر والمدة المتوقعة قبل البدء.", "Price and expected duration are clear before we start.") },
       { icon: "🧱", title: L("مواد تناسب المناخ", "Climate-ready materials"), text: L("ألواح وهياكل تتحمل الرطوبة والحرارة في الكويت.", "Boards and frames that handle Kuwait's heat and humidity.") },
     ],
-    galleryTitle: L("نماذج من اسقف الجبس بورد التي نفّذناها", "Examples of our gypsum ceilings"),
+    galleryTitle: L("نماذج تصاميم لاسقف الجبس بورد", "Gypsum ceiling design ideas"),
     galleryIntro: L("بعض أمثلة الاسقف للصالة والغرف. شاهد المزيد في صفحة الأعمال.", "Some lounge and room ceilings. See more on the Our Work page."),
     gallery: [
       { img: PH.lounge, title: L("سقف جبس بورد للصالة", "Lounge gypsum ceiling"), text: L("سقف للصالة بديكور بسيط وإضاءة مخفية وسبوت لايت.", "A lounge ceiling with simple detail, cove light and spotlights.") },
@@ -440,7 +440,7 @@ const pages = {
       { icon: "🔩", title: L("تقوية للتلفزيون", "TV backing"), text: L("تقوية داخلية مكان حامل التلفزيون والرفوف.", "Internal backing for the TV bracket and shelves.") },
     ],
     galleryTitle: L("نماذج من ديكورات الجبس بورد", "Examples of our decor"),
-    galleryIntro: L("بعض ديكورات الجدران التي نفّذناها. شاهد المزيد في صفحة الأعمال.", "Some of our wall decor. See more on the Our Work page."),
+    galleryIntro: L("أفكار لديكورات الجدران. شاهد المزيد في صفحة الأعمال.", "Wall decor ideas. See more on the Our Work page."),
     gallery: [
       { img: PH.tvwall, title: L("جدار تلفزيون", "TV wall"), text: L("جدار تلفزيون بلون داكن وإضاءة هادئة.", "A dark TV wall with soft lighting.") },
       { img: PH.niche, title: L("جدار مع نيش مضيء", "Wall with a lit niche"), text: L("نيش مضيء ورفوف بتشطيب ناعم.", "A lit niche and shelves with a smooth finish.") },
@@ -485,7 +485,7 @@ const pages = {
     featIntro: L("خبرة عملية وتشطيب نظيف وتواصل مباشر طوال المشروع.", "Hands-on experience, a clean finish and direct contact throughout."),
     feat: whyItems,
     galleryTitle: L("نماذج أعمال معلم الجبس بورد", "Examples of our craftsman's work"),
-    galleryIntro: L("أمثلة من الاسقف والديكورات التي نفّذها فريقنا.", "Ceilings and decor completed by our team."),
+    galleryIntro: L("أفكار ونماذج تصاميم للاسقف والديكورات.", "Design ideas for ceilings and decor."),
     gallery: [
       { img: PH.lounge, title: L("سقف للصالة", "Lounge ceiling"), text: L("سقف بطبقتين وإضاءة مخفية.", "Two levels with cove light.") },
       { img: PH.bedroom, title: L("سقف غرفة نوم", "Bedroom ceiling"), text: L("سقف بسيط مع إضاءة دائرية.", "A simple ceiling with a round light feature.") },
@@ -522,7 +522,7 @@ const pages = {
       { icon: "💰", title: L("سعر واضح", "Clear price"), text: L("سعر متفق عليه قبل البدء بدون مفاجآت.", "An agreed price before starting, no surprises.") },
     ],
     galleryTitle: L("نماذج أعمال المعلم الباكستاني", "Examples of our Pakistani craftsman's work"),
-    galleryIntro: L("بعض الاسقف والديكورات من أعمالنا.", "Some ceilings and decor from our work."),
+    galleryIntro: L("أفكار ونماذج تصاميم للاسقف والديكورات.", "Design ideas for ceilings and decor."),
     gallery: [
       { img: PH.layered, title: L("سقف بمستويات", "Layered ceiling"), text: L("مستويات بسيطة وإضاءة مخفية.", "Simple levels with hidden light.") },
       { img: PH.medallion, title: L("سقف كلاسيك", "Classic ceiling"), text: L("ميدالية وكرانيش حول الثريا.", "A medallion and cornice around the chandelier.") },
@@ -604,8 +604,8 @@ const pages = {
     title: L("أعمال الجبس بورد | صور اسقف وقواطع وديكورات", "Our gypsum work | Ceiling, partition & decor photos"),
     desc: L("نماذج من أعمال الجبس بورد: اسقف وقواطع وديكورات جدران في الشقق والفلل والمكاتب.", "Examples of our gypsum work: ceilings, partitions and wall decor in flats, villas and offices."),
     sections: [
-      { type: "hero", h1: L(`أعمال الجبس بورد – صور من شغل ${SITE.short.ar}`, `Our gypsum work – photos from ${SITE.short.en} projects`),
-        lead: [L("هنا تجد نماذج من الاسقف والقواطع وديكورات الجدران التي نفّذناها في شقق وفلل ومكاتب داخل الكويت.", "Examples of ceilings, partitions and wall decor we've completed in flats, villas and offices in Kuwait."),
+      { type: "hero", h1: L(`أعمال الجبس بورد – نماذج تصاميم من ${SITE.short.ar}`, `Gypsum work – design ideas from ${SITE.short.en}`),
+        lead: [L("هنا تجد نماذج تصاميم للاسقف والقواطع وديكورات الجدران للشقق والفلل والمكاتب.", "Design ideas for ceilings, partitions and wall decor in flats, villas and offices."),
           L("نحدّث المعرض باستمرار، ويمكنك دائماً طلب صور أعمال مشابهة لشغلك على الواتساب.", "We update the gallery regularly, and you can always ask for photos of similar jobs on WhatsApp.")],
         buttons: [owa(L("اطلب صور أعمال مشابهة على الواتساب", "Ask for similar photos on WhatsApp")), ycall()] },
       { type: "gallery", cols: 4, h2: L("معرض صور أعمال الجبس بورد", "Gypsum work photo gallery"),
@@ -646,7 +646,7 @@ const pages = {
         lead: [L("فريق متخصص في اسقف وقواطع وديكورات الجبس بورد في الكويت.", "A team specialising in gypsum ceilings, partitions and decor in Kuwait."),
           L("نهتم بالتشطيب المرتب والالتزام بالمواعيد والسعر الواضح.", "We care about a neat finish, punctuality and clear prices.")] },
       { type: "textBox", h2: L(`من هي ${SITE.short.ar}؟`, `Who is ${SITE.short.en}?`),
-        paras: [L(`${SITE.name.ar} اسم تجاري متخصص في أعمال الجبس بورد: الاسقف المعلّقة والقواطع الداخلية والديكورات البسيطة والحديثة للجدران، مع فريق من الفنيين ذوي الخبرة داخل الكويت.`, `${SITE.name.en} is a business specialising in gypsum work: suspended ceilings, interior partitions and simple or modern wall decor, with an experienced team in Kuwait.`),
+        paras: [L(`${SITE.name.ar} (${SITE.name.en}) اسم تجاري متخصص في أعمال الجبس بورد: الاسقف المعلّقة والقواطع الداخلية والديكورات البسيطة والحديثة للجدران، مع فريق من الفنيين ذوي الخبرة داخل الكويت.`, `${SITE.name.en} is a business specialising in gypsum work: suspended ceilings, interior partitions and simple or modern wall decor, with an experienced team in Kuwait.`),
           L("نعمل على المشاريع الصغيرة مثل تعديل سقف غرفة أو قاطع بسيط، وعلى المشاريع الأكبر مثل تجهيز شقة أو فيلا أو عيادة أو مكتب كامل.", "We take small jobs like a single room ceiling or a simple partition, and bigger ones like fitting out a whole flat, villa, clinic or office."),
           L("هدفنا أن يكون الشغل مرتباً من أول مرة، وأن يكون التعامل واضحاً في السعر والوقت من البداية.", "Our aim is neat work the first time, and clear dealings on price and time from the start.")] },
       featCards(L(`لماذا تختار ${SITE.short.ar}؟`, `Why choose ${SITE.short.en}?`), L("أربعة أشياء نلتزم بها في كل مشروع:", "Four things we commit to on every job:"), whyItems),

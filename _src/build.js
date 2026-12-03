@@ -207,7 +207,7 @@ function build(lang) {
       ${btnRow(s.buttons)}
     </section>`,
 
-    reviews: (s) => `
+    reviews: (s) => !SITE.reviews.length ? "" : `
     <section class="box box--start">
       ${head2(s)}
       <div class="reviews">
@@ -338,7 +338,7 @@ function build(lang) {
       </dl>
       <p class="footer-links"><a href="${href("articles")}">${tr(UI.articlesCat)}</a>${SITE.areas.map((a) => `<a href="${href(a.slug)}">${lang === "ar" ? "جبس بورد " : "Gypsum "}${esc(tr(a.short))}</a>`).join("")}</p>
       <ul class="socials">${SITE.socials.map((s) => `<li><a href="${s.href}" target="_blank" rel="noopener">${s.label}</a></li>`).join("")}<li><a href="${wa()}" target="_blank" rel="noopener">WhatsApp</a></li></ul>
-      <p class="copy">© ${esc(tr(SITE.name))} (${SITE.brand}) — ${tr(UI.rights)}</p>
+      <p class="copy">© ${esc(tr(SITE.name))} (<span lang="${OTHER[lang]}">${esc(SITE.name[OTHER[lang]])}</span>) — ${tr(UI.rights)}</p>
     </div>
   </footer>
   <a class="fab" href="${tel}" aria-label="${tr(UI.callNow)}"><span class="fab__tip">${tr(UI.callNow)}</span><span class="fab__btn"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1l-2.3 2.2z"/></svg></span></a>
