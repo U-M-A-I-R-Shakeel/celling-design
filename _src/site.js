@@ -7,6 +7,7 @@ const L = (ar, en) => ({ ar, en });
 module.exports = {
   defaultLang: "ar",                       // "ar" pages live at the site root, the other language in /en/
   url: "https://www.decorgypsumkw.com",    // live address = Vercel's primary domain (decorgypsumkw.com redirects here); no trailing slash
+  googleTagId: "GTM-WSBGRMGC",             // Google tag from Google Ads (conversion measurement); empty = no tag
   googleVerification: "",                  // paste the Google Search Console "content" code here when verifying the site
   name: L("زاهد ديكور جبس الكويت", "Zahid Decor Gypsum Kuwait"),   // shown in the header, page titles and Google results
   short: L("زاهد ديكور", "Zahid Decor"),

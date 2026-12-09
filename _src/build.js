@@ -360,7 +360,13 @@ function build(lang) {
     const html = `<!doctype html>
 <html lang="${lang}" dir="${lang === "ar" ? "rtl" : "ltr"}">
 <head>
-  <meta charset="utf-8" />
+${SITE.googleTagId ? `  <script async src="https://www.googletagmanager.com/gtm.js?id=${SITE.googleTagId}"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+` : ""}  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(tr(page.title))}</title>
   <meta name="description" content="${esc(tr(page.desc))}" />
